@@ -1,13 +1,14 @@
 <img src="https://raw.githubusercontent.com/bernalli/attest/main/logo/banner.png" alt="attest">
 
-**Own what you buy.** The seller signs a receipt, you hold the file, anyone can verify it offline — even after the store is gone.
+**Your purchase should not exist only in someone else's database.** `attest` is an
+open format for buyer-held, cryptographically signed records of digital purchases.
+The seller signs a receipt at checkout, and you keep the file together with the
+issuer's key material so independent software can examine what was granted even
+after the original store closes.
 
-attest is an open format for signed purchase receipts. Each receipt is a small
-JSON file whose signature is checked against the seller's published key material.
-This repository contains the
-specification, the Python reference implementation (`attest-receipts` on PyPI,
-issue and verify), and an independent TypeScript verifier (`attest-verifier`
-on npm, verification only).
+This repository contains the normative specification, the Python reference
+implementation (`attest-receipts` on PyPI, issue and verify), and an independent
+TypeScript verifier (`attest-verifier` on npm, verification only).
 
 > Looking for the CI step that signs build artifacts? That is
 > [`actions/attest`](https://github.com/actions/attest), an unrelated project. This attest is about
@@ -15,33 +16,80 @@ on npm, verification only).
 
 ## Why it exists
 
-A receipt held only in a store account depends on that store remaining
-available. attest puts the signed record in the buyer's hands: keep the receipt
-and the issuer's key material, and checking what the seller signed does not
-require the seller to stay online. There is no central attest authority,
-account, registry or phone-home needed for verification.
+A digital acquisition has four distinct layers: the legal grant or licence,
+evidence of that grant, authorized delivery of the files, and a usable copy.
+Digital storefronts usually combine all four inside one account database. Losing
+access to an account or storefront can erase both the files and the buyer's
+record of what they acquired.
 
-The [whitepaper](docs/whitepaper.md) documents concrete cases of stores removing
-purchased content or ending access to it. It also examines the EU legal context,
-including durable-medium requirements for contract confirmation and why an attest
-receipt alone is not that confirmation.
+`attest` addresses the evidence layer. Keeping a signed receipt and the seller's
+published verification material lets you present the historical grant to
+independent software without requiring the seller to stay online. No central
+`attest` authority, account, registry or phone-home is needed for verification.
 
-A receipt is evidence of a license grant, not a backup of the content or proof
-of the payment transaction. It cannot recover a file you never downloaded,
-remove DRM, make an unwilling seller sign, or grant a general resale right.
-attest is not a content host, index, marketplace, blockchain, NFT product or
-payment instrument. Revocation and key-compromise evidence can still make a
-receipt invalid; being able to verify its bytes does not mean it stays valid.
+```mermaid
+flowchart LR
+  subgraph Traditional[Platform-dependent record]
+    A[Buyer] --> B[Store account]
+    B --> C[Store purchase database]
+  end
+  subgraph Attest[Buyer-held record]
+    D[Seller] -->|Signs grant record| E[Buyer-held receipt]
+    F[Preserved issuer evidence] --> G[Independent verifier]
+    E --> G
+  end
+```
 
-No store issues attest receipts in production yet, and there are no external reviews.
+*Caption: `attest` puts a portable signed record alongside the store's internal
+database. Independent verification still depends on preserved issuer evidence,
+and content delivery remains a separate legal and operational question.*
+
+The [whitepaper](docs/whitepaper.md) documents real cases of stores removing
+purchased content or ending access to it, and examines the EU legal context —
+including why `attest` complements rather than replaces statutory durable-medium
+contract confirmations.
+
+## What attest can and cannot do
+
+A receipt is evidence of a licence grant, not a backup of the content or proof
+of payment. Checking its bytes does not keep a defunct server running, recover
+missing files, strip DRM, compel an unwilling seller to sign, or create a general
+right to resell.
+
+| Can help with | Does not guarantee |
+|---|---|
+| Checking whether signed terms match a supplied issuer key | That the key belonged to a real legal merchant after domain loss ([`#207`](https://github.com/bernalli/attest/issues/207)) |
+| Retaining the exact licence terms recorded at issue | That those terms were lawful, exhaustive, or backed by delivery |
+| Evaluating supplied revocation or compromise records | Discovering later refunds or revocations while offline |
+| Defending pre-existing receipts via optional anchored logs (v0.2 §19) | Default protection against hostile key-compromise claims without anchors ([`#208`](https://github.com/bernalli/attest/issues/208)) |
+| Proving possession of recorded buyer-binding material | Establishing legal buyer identity or exclusive entitlement |
+| Supplying structured evidence to a willing or obligated successor | Operation of a closed store, DRM removal, or resale rights |
+
+## Current status and open problems
+
+Experimental open protocol (`0.9.8` reference packages). **No store issues
+`attest` receipts in production yet, and no external security audit has been
+reported.** Verification against bundled keys stops at local key consistency
+(`unauthenticated_tofu`); raw signatures are not qualified eIDAS electronic seals.
+
+Three core open questions are tracked publicly before any further protocol
+expansion:
+
+- **Transferable merchant provenance (`#207`):** linking a signing key to a real
+  legal merchant after a domain expires or changes hands ([issue #207](https://github.com/bernalli/attest/issues/207)).
+- **Default historical corroboration (`#208`):** automating timestamp/anchor
+  evidence and `evidence as of` boundaries against hostile compromise claims
+  ([issue #208](https://github.com/bernalli/attest/issues/208)).
+- **Benchmark against existing standards (`#209`):** empirical comparison against
+  constrained W3C VC 2.0, ODRL and signed PDF/LTV profiles under identical trust
+  assumptions ([issue #209](https://github.com/bernalli/attest/issues/209)).
 
 To see a receipt before using the terminal, open the
 [browser verifier](https://attest-receipts.org/) and try the built-in sample
-or drop an `.attest` bundle, the format for sharing receipts and their supporting material;
-verification runs client-side. If someone sent you a receipt, the
-[buyer introduction](https://attest-receipts.org/start-here.html) explains it
-without a terminal. The [FAQ](docs/faq.md) covers what a receipt can and cannot
-prove.
+or drop an `.attest` bundle; verification runs client-side. If someone sent you
+a receipt, the [buyer introduction](https://attest-receipts.org/start-here.html)
+explains it without a terminal. The [FAQ](docs/faq.md) covers what a receipt can
+and cannot prove.
 
 ## Quickstart: issue and verify a receipt
 

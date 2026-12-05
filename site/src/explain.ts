@@ -600,7 +600,7 @@ export function explainVerdict(ok: boolean): Explanation {
     ? {
         label: 'Receipt verifies',
         tone: 'good',
-        text: 'Signature valid, schema valid, not revoked as far as this check could see, and no errors — the four-gate “ok” of spec §11.1.',
+        text: 'Signature and schema valid, no errors, and not revoked under supplied feeds — the four-gate “ok” of spec §11.1. Check Key trust and Revocation below: bundled keys are unauthenticated TOFU, and offline checks cannot detect later revocations.',
       }
     : {
         label: 'Receipt does NOT verify',
