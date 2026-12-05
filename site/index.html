@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="attest turns a digital purchase into something you hold: the seller signs a receipt, you keep the file, and it stays verifiable offline after the store is gone. Check one right here in your browser, then break it and watch the check notice.">
-  <meta property="og:title" content="attest — the shop closes, the proof of what you bought does not">
-  <meta property="og:description" content="attest turns a digital purchase into something you hold: the seller signs a receipt, you keep the file, and it stays verifiable offline after the store is gone. Check one right here in your browser, then break it and watch the check notice.">
+  <meta name="description" content="Your purchase should not exist only in someone else's database. attest is an open format for buyer-held, cryptographically signed digital purchase records, verifiable offline in your browser.">
+  <meta property="og:title" content="attest — keep the proof of what you bought, even if the store closes">
+  <meta property="og:description" content="Your purchase should not exist only in someone else's database. attest is an open format for buyer-held, cryptographically signed digital purchase records, verifiable offline in your browser.">
   <meta property="og:url" content="https://attest-receipts.org/">
   <meta property="og:type" content="website">
-  <title>attest — the shop closes, the proof of what you bought does not</title>
+  <title>attest — keep the proof of what you bought, even if the store closes</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -45,15 +45,17 @@
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <p class="eyebrow">Signed receipts for digital purchases</p>
-        <h1>A receipt for what you buy online — one that outlives the store.</h1>
-        <p class="lead">The seller signs a receipt once, at checkout. You keep the file. Anyone can verify it
-           afterwards — offline, unchanged, with no surviving service of any kind.</p>
+        <p class="eyebrow">Buyer-held digital purchase records</p>
+        <h1>Your purchase should not exist only in someone else&rsquo;s database.</h1>
+        <p class="lead">The seller signs a receipt at checkout. You keep the file and issuer verification
+           material, so independent software can check what was granted offline &mdash; even if the
+           store closes.</p>
         <div class="hero__actions">
           <button id="try-sample" class="btn btn--primary btn--large" type="button">Try it with a sample receipt</button>
           <a class="btn btn--secondary btn--large" href="#how-it-works">How it works</a>
         </div>
-        <p class="hero__note">The check runs in this tab. Nothing is uploaded.</p>
+        <p class="hero__note">Runs locally in this tab; nothing is uploaded. Checking a signature proves
+           key consistency, not legal merchant identity.</p>
       </div>
 
       <figure class="specimen">
@@ -64,7 +66,7 @@
           </div>
           <div>
             <div class="card__title">Starlight Drifter</div>
-            <div class="card__sub">sold by Nebula Games — a store that no longer exists</div>
+            <div class="card__sub">sold by Nebula Games — illustrative example</div>
           </div>
           <div class="card__grid">
             <div><div class="label">Granted</div>Perpetual, personal use</div>
@@ -73,10 +75,10 @@
             <div><div class="label">Held by</div>A sealed commitment</div>
           </div>
           <div class="card__sig">ed25519 &middot; 8f2c41ab9e7d0356c1fa48b27e93d5a0c6b18f4e2d97a350bf6c81e4d2093a7f</div>
-          <div class="stamp">Verifies</div>
+          <div class="stamp">Illustrative sample</div>
         </article>
-        <figcaption>A specimen, shown as a receipt looks. Load the sample below and this page checks a
-           real one in your browser — nothing leaves the tab.</figcaption>
+        <figcaption>An illustrative example, not a live merchant claim. Load the sample below to inspect
+           how a signed receipt verifies and what its limits look like.</figcaption>
       </figure>
     </div>
   </section>
@@ -209,8 +211,7 @@
       <div class="audience-grid">
         <article class="audience">
           <h3>I bought something</h3>
-          <p>What a signed receipt does for you, what it does not protect, and what to do with the file you
-             were sent.</p>
+          <p>What a signed receipt proves, what it does not guarantee, and how to separate shareable files from private binding secrets.</p>
           <ul class="audience__links">
             <li><a href="start-here.html">Start here</a></li>
             <li><a href="what-is-this.html">What is this file?</a></li>
@@ -219,20 +220,28 @@
         </article>
         <article class="audience">
           <h3>I sell files</h3>
-          <p>If you sell without DRM: what you would install, what you would sign, what your buyer receives,
-             and what is not asked of you.</p>
+          <p>If you sell without DRM: what you install, what you sign, what your buyer receives, and what is not asked of you.</p>
           <ul class="audience__links">
             <li><a href="for-sellers.html">For sellers</a></li>
           </ul>
         </article>
         <article class="audience">
           <h3>I build software</h3>
-          <p>The specification, two independent implementations and the conformance suite, free to use.</p>
+          <p>The normative specification, reference packages, and open-source verifiers.</p>
           <ul class="audience__links">
             <li><a href="https://github.com/bernalli/attest/tree/main/docs/spec">Specification</a></li>
             <li><a href="https://github.com/bernalli/attest">Source on GitHub</a></li>
             <li><a href="https://pypi.org/project/attest-receipts/"><code>attest-receipts</code> on PyPI</a></li>
             <li><a href="https://www.npmjs.com/package/attest-verifier"><code>attest-verifier</code> on npm</a></li>
+          </ul>
+        </article>
+        <article class="audience">
+          <h3>Institutions &amp; trust providers</h3>
+          <p>Portable evidence complements durable-medium law and eIDAS qualified seals/timestamps for merchant provenance and end-of-life remedies.</p>
+          <ul class="audience__links">
+            <li><a href="https://github.com/bernalli/attest/blob/main/docs/spec/attest-standards-relationship.md">Standards &amp; eIDAS comparison</a></li>
+            <li><a href="https://github.com/bernalli/attest/blob/main/docs/whitepaper.md">Whitepaper</a></li>
+            <li><a href="https://github.com/bernalli/attest/issues">Open provenance &amp; benchmark issues</a></li>
           </ul>
         </article>
       </div>
@@ -243,34 +252,8 @@
     <div class="wrap">
       <div class="standing__box">
         <p class="label label--accent">Where this honestly stands</p>
-        <p>No store issues attest receipts yet, and no regulator mandates them. The standard, two independent
-           implementations and the conformance suite are done and free to use. What is missing is the first
-           seller who signs.</p>
+        <p>Experimental open protocol: no store issues attest receipts in production yet, no regulator mandates them, and no external security audit has been reported. Raw signatures check key consistency rather than legal merchant provenance (<a href="https://github.com/bernalli/attest/issues/207">#207</a>), default flows do not automate timestamp corroboration (<a href="https://github.com/bernalli/attest/issues/208">#208</a>), and comparisons against existing credential and PDF profiles are tracked openly (<a href="https://github.com/bernalli/attest/issues/209">#209</a>).</p>
       </div>
-    </div>
-  </section>
-
-  <section class="deep">
-    <div class="wrap wrap--prose">
-      <p class="eyebrow">For the technically curious</p>
-      <h2 class="deep__title">The details</h2>
-      <p>Why a signed file and not an account, what attest deliberately is not, and two demonstrations
-         that run in this tab rather than asking to be believed.</p>
-    </div>
-  </section>
-
-  <section class="prose">
-    <div class="wrap wrap--prose">
-    <h2>Why a signed file, and not an account</h2>
-    <p>An account is a promise a company keeps for as long as it exists. A signed receipt is arithmetic:
-       it does not need the seller to be alive, reachable, solvent, or willing. Anyone holding the file
-       and the seller&rsquo;s published key can settle exactly what the seller signed and on what terms.
-       Supplying the identifier and salt can additionally prove possession of the binding secret the
-       issuer recorded; it cannot settle who made the purchase. Those checks still work a decade from
-       now, on a laptop with no network.</p>
-    <p>It works today wherever files are sold without DRM, and it is built so a regulator could point
-       closed platforms at it: a format the purchase confirmation the law already requires could travel
-       in — one a machine can check and you can carry away.</p>
     </div>
   </section>
 
@@ -278,14 +261,13 @@
     <div class="wrap wrap--prose">
     <h2>What attest is not</h2>
     <div class="register">
-      <div><span class="term">Not the content</span><span>A receipt is evidence of a licence grant. It never hosts, indexes, or unlocks the work itself.</span></div>
+      <div><span class="term">Not the content or access</span><span>A receipt records a licence grant. It never hosts, unlocks, or delivers files, and cannot keep a defunct server running.</span></div>
       <div><span class="term">Not a DRM tool</span><span>It never strips or bypasses DRM, and a receipt for a DRM-bound purchase says so honestly.</span></div>
-      <div><span class="term">Not a blockchain</span><span>A signed receipt needs no consensus, token, or wallet. The optional transparency and anchoring layer needs none either.</span></div>
-      <div><span class="term">Not a resale market</span><span>v0.1 defines no transfer protocol at all; v0.2 &sect;17 adds transfer only where the issuer mediates it, and never a general right to resell.</span></div>
-      <div><span class="term">Not a shield against a live seller</span><span>&ldquo;Forever&rdquo; holds against the store disappearing, not against a live store declaring one of its own signing keys compromised: that declaration invalidates the receipts signed with that key. v0.2 &sect;19 defines a rescue for a receipt proven logged and anchored before the declaration, and <code>attest issue --log-dir</code> now logs a receipt as it is issued &mdash; but this deployment pins no anchor, so for a receipt you hold today the declaration is still final. The rescue itself is not a promise on paper — it is replayed below, in this tab.</span></div>
+      <div><span class="term">Not legal merchant identity</span><span>Checking a signature against bundled keys stops at key consistency (<code>unauthenticated_tofu</code>). Proving after domain loss that a key belonged to a real legal merchant requires external provenance such as qualified seals (<a href="https://github.com/bernalli/attest/issues/207">#207</a>).</span></div>
+      <div><span class="term">Not a blockchain or resale market</span><span>Needs no token, wallet, or consensus. v0.1 has no transfer protocol; v0.2 &sect;17 defines transfer only where the issuer mediates it.</span></div>
+      <div><span class="term">Not a shield against a live seller</span><span>Survival holds when a store closes cleanly, not against a live store declaring its signing key compromised. v0.2 &sect;19 defines anchored rescue and <code>attest issue --log-dir</code> logs at issuance &mdash; but this deployment pins no anchor, so for a receipt you hold today a compromise declaration is still final.</span></div>
     </div>
-    <p>Skeptical? Good — read the <a href="faq.html">FAQ</a>,
-       it answers the questions a reasonable person asks.</p>
+    <p>Read the <a href="faq.html">FAQ</a> for answers on trust, privacy, and offline limits.</p>
     </div>
   </section>
 
@@ -294,22 +276,19 @@
     <div class="demo">
     <p class="demo__label">Live demonstration</p>
     <h2>When the seller turns on you</h2>
-    <p>A signing key gets stolen, and the seller publishes that fact: from now on, treat everything
-       signed with that key as worthless. What happens to the receipt you already hold? Answering
-       that from good intentions is not possible — somebody has to be able to show which came
-       first, and neither party can be trusted to say.</p>
     <p>The two receipts below are the <em>same file, byte for byte</em>, signed by the same stolen
-       key, against the same declaration of theft. The only thing that differs is what the public
-       log says about when each was published. One survives. One does not (spec v0.2 &sect;19).</p>
-    <p>They are two of the project&rsquo;s own conformance vectors, compiled into this page and
-       replayed in your browser when you press the button — against <em>the vectors&rsquo; own</em>
-       pinned log keys and pinned block headers, not this site&rsquo;s. That distinction is not
-       decoration: this site&rsquo;s log has no anchor attached to any checkpoint yet, so the rail
-       being shown here cannot be reached with the material this deployment holds. Each run is then
-       compared, field by field, with the result the corpus demands of any conforming
-       implementation, and the comparison is shown whichever way it comes out.</p>
+       key against the same compromise declaration. One was logged and anchored before the cutoff;
+       one was not (spec v0.2 &sect;19).</p>
     <p><button id="run-exhibits" type="button">Replay both receipts</button></p>
     <div id="exhibits"></div>
+    <details class="demo__details">
+      <summary>How this demonstration works</summary>
+      <p>Both receipts are conformance vectors compiled into this page and replayed in your browser
+         against <em>the vectors&rsquo; own</em> pinned log keys and block headers, not this site&rsquo;s.
+         This deployment&rsquo;s log has no anchor attached to any checkpoint yet, so the rescue
+         rail cannot be reached with material this site pins. Each run is compared field by field
+         against the corpus expectation.</p>
+    </details>
     </div>
     </div>
   </section>
@@ -319,16 +298,16 @@
     <div class="demo">
     <p class="demo__label">Live demonstration</p>
     <h2>Can this page phone home?</h2>
-    <p>The line above the dropzone — nothing is uploaded, this page cannot reach any other host —
-       is the kind of claim a page should not expect to be taken on trust. So press the button and
-       the page will try to fetch the seller&rsquo;s key material from the seller&rsquo;s own
-       domain, and report what the browser did about it. If the request goes through, the page says
-       that instead.</p>
+    <p>Press the button to try fetching a remote manifest from another domain and inspect whether
+       your browser&rsquo;s Content Security Policy blocks the request.</p>
     <p><button id="run-probe" type="button">Try to reach another host</button></p>
     <div id="probe"></div>
-    <p class="footnote">This is evidence, not proof: the page is reporting on itself. The proof is
-       the policy your browser is enforcing — read it in the page source, or watch the request fail
-       in your browser&rsquo;s network panel.</p>
+    <details class="demo__details">
+      <summary>What this probe checks</summary>
+      <p class="footnote">This is browser-observed evidence, not a self-attestation: the proof is
+         the Content-Security-Policy header enforced by your browser (<code>connect-src 'self'</code>),
+         visible in page source and DevTools network logs.</p>
+    </details>
     </div>
     </div>
   </section>
